@@ -26,7 +26,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 .login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(135deg,#172554,#3157c8)}.login-card{width:min(460px,100%);background:#fff;border-radius:20px;padding:28px;box-shadow:0 24px 70px #07133a55}.login-card h1{margin:0 0 8px;font-size:27px;color:#172554}.login-card p{color:#667085;margin:0 0 20px}.login-card .field{margin-top:12px}.logout{font-size:12px;padding:6px 10px;margin-left:8px}
 </style></head>
 <body>
-<section class="login-screen" id="loginScreen"><div class="login-card"><h1>CA Study Desk</h1><p>Sign in to your personal study space.</p><div class="field"><label for="loginProfile">YOUR PROFILE</label><select id="loginProfile"><option value="friend1">Friend 1</option><option value="friend2">Friend 2</option><option value="friend3">Friend 3</option></select></div><div class="field"><label for="loginPin">PERSONAL PIN</label><input id="loginPin" type="password" inputmode="numeric" maxlength="8" placeholder="Enter your PIN"></div><button class="btn primary" id="loginBtn" style="width:100%;margin-top:16px">Continue</button><p class="hint" id="loginHint" style="margin-top:14px">First time here? Choose your profile and create a 4–8 digit PIN. Use the same device and browser next time.</p></div></section>
+<section class="login-screen" id="loginScreen"><div class="login-card"><h1>CA Study Desk</h1><p>Sign in to your personal study space.</p><div class="field"><label for="loginProfile">YOUR PROFILE</label><select id="loginProfile"><option value="friend1">Friend 1</option><option value="friend2">Friend 2</option><option value="friend3">Friend 3</option><option value="friend4">Friend 4</option><option value="friend5">Friend 5</option></select></div><div class="field"><label for="loginPin">PERSONAL PIN</label><input id="loginPin" type="password" inputmode="numeric" maxlength="8" placeholder="Enter your PIN"></div><button class="btn primary" id="loginBtn" style="width:100%;margin-top:16px">Continue</button><p class="hint" id="loginHint" style="margin-top:14px">First time here? Choose your profile and create a 4–8 digit PIN. Use the same device and browser next time.</p></div></section>
 <header><div class="top"><div class="brand">CA <span>STUDY DESK</span></div><div class="tag">Your personal preparation space <button class="btn logout" id="logout">Log out</button></div></div>
 <div class="hero"><h1>Study smarter. Revise better. Move closer to your CA goal.</h1><p>CA Final resources, practice materials and personal revision notes in one place.</p></div></header>
 <main>
@@ -38,11 +38,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 <div class="filters">
 <div class="field"><label for="search">SEARCH TOPIC OR KEYWORD</label><input id="search" placeholder="e.g. depreciation, audit evidence..."></div>
 <div class="field"><label for="subject">SUBJECT</label><select id="subject"><option value="">All subjects</option></select></div>
-<div class="field"><label for="kind">RESOURCE TYPE</label><select id="kind"><option value="">All resources</option><option>RTP</option><option>MTP</option><option>Suggested Answer</option><option>Study Material</option><option>Practice</option></select></div>
-<div class="field"><label for="attempt">ATTEMPT</label><select id="attempt"><option value="">All attempts</option><option>May 2026</option><option>January 2026</option><option>September 2025</option><option>May 2025</option><option>January 2025</option></select></div>
+<div class="field"><label for="kind">RESOURCE TYPE</label><select id="kind"><option value="">All resources</option><option>RTP &amp; Updates</option><option>Mock Test Papers</option><option>Suggested Answers</option><option>Study Material</option><option>IBS Case Studies</option></select></div>
+<div class="field"><label for="attempt">ATTEMPT</label><select id="attempt"><option value="">All attempts / latest resources</option><option>Current BoS portal</option><option>November 2026 applicability guide</option><option>Latest available on BoS</option><option>Latest available on ICAI</option><option>BoS online case studies</option></select></div>
 </div>
 <div class="toolbar"><div class="tabs"><button class="tab active" data-view="all">All resources</button><button class="tab" data-view="saved">Bookmarked</button></div><span id="count" class="hint"></span></div>
 <div class="cards" id="results"></div>
+</section>
+<section class="panel" id="sharedUploads"><h2>📂 Shared study materials for all 5 friends</h2><p class="sub">Use one shared Google Drive folder so everyone can upload and access the same PDFs, notes and question papers. GitHub Pages by itself cannot store files uploaded by visitors.</p>
+<div class="field"><label for="driveFolder">PASTE YOUR SHARED GOOGLE DRIVE FOLDER LINK</label><input id="driveFolder" type="url" placeholder="https://drive.google.com/drive/folders/..."></div>
+<div class="actions" style="margin-top:10px"><button class="btn" id="saveDriveFolder">Save folder link on this device</button><button class="btn primary" id="openDriveFolder">Open shared folder</button><a class="btn" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">Create / find Drive folder ↗</a></div>
+<p class="hint" id="driveStatus">First create one folder in Google Drive, share it only with your 5 friends as Editors, then paste its folder link above. Each friend may need to paste the same link once on their own device. Do not use “Anyone with the link” if you want to keep your notes limited to your group.</p>
+<div class="tool" style="margin-top:14px"><h3>How to upload</h3><p>Open the shared folder → tap + or New → Upload → choose PDF / image / document. Create subject folders such as FR, AFM, Audit, DT, IDT and IBS to keep everything organised.</p></div>
 </section>
 <section class="panel"><h2>Study tools</h2><p class="sub">Simple tools to support your daily preparation. Each profile has separate notes and bookmarks on this device.</p>
 <div class="tools">
@@ -59,20 +65,18 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 const subjects={
 "CA Final":["Financial Reporting","Advanced Financial Management","Advanced Auditing, Assurance and Professional Ethics","Direct Tax Laws and International Taxation","Indirect Tax Laws","Integrated Business Solutions"]
 };
-const examples=[
-{subject:"Financial Reporting",kind:"Study Material",attempt:"Current scheme",topic:"CA Final – Financial Reporting study material",url:"https://www.icai.org/post/final-course"},
-{subject:"Advanced Financial Management",kind:"Study Material",attempt:"Current scheme",topic:"CA Final – Advanced Financial Management study material",url:"https://www.icai.org/post/final-course"},
-{subject:"Advanced Auditing, Assurance and Professional Ethics",kind:"Study Material",attempt:"Current scheme",topic:"CA Final – Advanced Auditing, Assurance and Professional Ethics study material",url:"https://www.icai.org/post/final-course"},
-{subject:"Direct Tax Laws and International Taxation",kind:"Study Material",attempt:"Current scheme",topic:"CA Final – Direct Tax Laws and International Taxation study material",url:"https://www.icai.org/post/final-course"},
-{subject:"Indirect Tax Laws",kind:"Study Material",attempt:"Current scheme",topic:"CA Final – Indirect Tax Laws study material",url:"https://www.icai.org/post/final-course"},
-{subject:"Integrated Business Solutions",kind:"Study Material",attempt:"Current scheme",topic:"CA Final – Integrated Business Solutions study material",url:"https://www.icai.org/post/final-course"},
-{subject:"Financial Reporting",kind:"RTP",attempt:"Latest available",topic:"CA Final Revision Test Papers (RTPs)",url:"https://www.icai.org/post/rtp-final"},
-{subject:"Financial Reporting",kind:"MTP",attempt:"Latest available",topic:"CA Final Mock Test Papers (MTPs)",url:"https://boslive.icai.org/"},
-{subject:"Financial Reporting",kind:"Suggested Answer",attempt:"Latest available",topic:"CA Final Suggested Answers",url:"https://www.icai.org/post/suggested-answer-final"},
-{subject:"Integrated Business Solutions",kind:"Practice",attempt:"Current scheme",topic:"ICAI BoS Knowledge Portal – CA Final practice resources",url:"https://boslive.icai.org/"},
-{subject:"Direct Tax Laws and International Taxation",kind:"Practice",attempt:"Current scheme",topic:"ICAI BoS Knowledge Portal – CA Final tax resources",url:"https://boslive.icai.org/"},
-{subject:"Indirect Tax Laws",kind:"Practice",attempt:"Current scheme",topic:"ICAI BoS Knowledge Portal – CA Final GST resources",url:"https://boslive.icai.org/"}
-];
+const BOS="https://boslive.icai.org/";
+const latestGuide="https://boslive.icai.org/assets/BOS_Study_Material_applicable_for_Final_Course_November_2026_Examination.pdf";
+const examples=[];
+const subjectNames=["Financial Reporting","Advanced Financial Management","Advanced Auditing, Assurance and Professional Ethics","Direct Tax Laws and International Taxation","Indirect Tax Laws","Integrated Business Solutions"];
+for(const subject of subjectNames){
+ examples.push({subject,kind:"Study Material",attempt:"Current BoS portal",topic:subject+" – ICAI BoS study material and chapter resources",url:BOS});
+ examples.push({subject,kind:"RTP & Updates",attempt:"November 2026 applicability guide",topic:subject+" – check applicable RTP / academic / statutory updates",url:latestGuide});
+ examples.push({subject,kind:"Mock Test Papers",attempt:"Latest available on BoS",topic:subject+" – ICAI mock test papers and practice",url:"https://boslive.icai.org/index.php/education_content.php?p=Mock+Test+Papers"});
+ examples.push({subject,kind:"Suggested Answers",attempt:"Latest available on ICAI",topic:subject+" – ICAI suggested answers and past exam practice",url:"https://www.icai.org/post/suggested-answer-final"});
+}
+examples.push({subject:"Integrated Business Solutions",kind:"IBS Case Studies",attempt:"BoS online case studies",topic:"Integrated Business Solutions – online case studies",url:"https://boslive.icai.org/sm_chapter_details.php?p_id=18&m_id=74"});
+
 let level="CA Final",view="all",activeProfile=null,saved=[];
 const $=id=>document.getElementById(id);
 function profileKey(name){return "csd_"+activeProfile+"_"+name;}
@@ -95,5 +99,10 @@ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{doc
 $("closeModal").onclick=()=>$("modal").classList.remove("show");$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("show")});
 $("saveNotes").onclick=()=>{localStorage.setItem(profileKey("notes"),$("notes").value);$("noteStatus").textContent="Saved on this device.";};
 $("clearNotes").onclick=()=>{if(confirm("Clear your saved revision notes?")){$("notes").value="";localStorage.removeItem(profileKey("notes"));$("noteStatus").textContent="Notes cleared.";}}
+
+const driveInput=$("driveFolder");
+if(driveInput){driveInput.value=localStorage.getItem("csd_shared_drive_folder")||"";}
+$("saveDriveFolder").onclick=()=>{const v=$("driveFolder").value.trim();if(!/^https:\/\/(drive\.google\.com|docs\.google\.com)\//i.test(v)){ $("driveStatus").textContent="Please paste a valid Google Drive folder link.";return;}localStorage.setItem("csd_shared_drive_folder",v);$("driveStatus").textContent="Folder link saved in this browser. Ask each friend to paste the same link on their device.";};
+$("openDriveFolder").onclick=()=>{const v=$("driveFolder").value.trim()||localStorage.getItem("csd_shared_drive_folder");if(!v){$("driveStatus").textContent="Paste and save the shared Google Drive folder link first.";return;}if(/^https:\/\/(drive\.google\.com|docs\.google\.com)\//i.test(v)){window.open(v,"_blank","noopener");}else{$("driveStatus").textContent="Please paste a valid Google Drive folder link.";}};
 populateSubjects();render();
 </script></body></html>
