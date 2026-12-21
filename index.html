@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CA Study Desk | Learn • Practise • Revise</title>
+<style>
+:root{--navy:#172554;--blue:#3157c8;--ink:#172033;--muted:#667085;--line:#e7eaf1;--bg:#f6f8fc;--white:#fff;--green:#12805c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial}
+header{background:linear-gradient(115deg,#172554,#3157c8);color:white;padding:22px max(22px,calc((100% - 1180px)/2)) 30px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:800;font-size:21px;letter-spacing:-.5px}.brand span{color:#a9c5ff}.tag{font-size:12px;color:#dce6ff;border:1px solid #ffffff55;border-radius:30px;padding:6px 11px}
+.hero{padding:35px 0 10px;max-width:700px}.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.12;margin:0 0 12px;letter-spacing:-1px}.hero p{color:#e0e8ff;margin:0;font-size:16px}
+main{max-width:1180px;margin:-2px auto 60px;padding:0 20px}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 22px}
+.level{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;text-align:left;cursor:pointer;box-shadow:0 4px 14px #18264a08;transition:.18s}.level:hover,.level.active{border-color:#6e8ce8;box-shadow:0 7px 22px #3157c81c;transform:translateY(-1px)}.level strong{display:block;font-size:17px}.level small{color:var(--muted)}.level .ico{font-size:22px;margin-bottom:7px}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:22px;margin-bottom:18px;box-shadow:0 5px 18px #18264a06}
+.panel h2{font-size:19px;margin:0 0 5px}.sub{color:var(--muted);margin:0 0 18px;font-size:13px}
+.filters{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:11px}.field label{display:block;font-size:12px;font-weight:700;color:#475467;margin-bottom:6px}.field input,.field select,textarea{width:100%;border:1px solid #d9deea;border-radius:10px;padding:11px 12px;background:white;color:var(--ink);font:inherit;outline:none}.field input:focus,.field select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3157c81a}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 12px}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tab,.btn{border:1px solid var(--line);background:white;color:#344054;padding:8px 12px;border-radius:9px;cursor:pointer;font:inherit;font-size:13px}.tab.active{background:#edf2ff;color:#2446aa;border-color:#cbd7ff;font-weight:700}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn:hover,.tab:hover{filter:brightness(.97)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.doc{border:1px solid var(--line);border-radius:13px;padding:16px;display:flex;gap:12px;align-items:flex-start}.docicon{width:40px;height:44px;border-radius:10px;background:#eef2ff;color:#3157c8;display:grid;place-items:center;font-weight:800;flex-shrink:0}.docbody{min-width:0;flex:1}.doc h3{font-size:15px;margin:0 0 5px}.meta{font-size:12px;color:var(--muted);margin-bottom:11px}.actions{display:flex;gap:7px;flex-wrap:wrap}.tiny{font-size:12px;padding:6px 9px}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #d5dbea;border-radius:12px;grid-column:1/-1}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tool{border:1px solid var(--line);border-radius:13px;padding:16px}.tool h3{margin:0 0 5px;font-size:15px}.tool p{margin:0;color:var(--muted);font-size:13px}
+textarea{min-height:110px;resize:vertical}.note-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:9px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+.modal{position:fixed;inset:0;background:#10182880;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.show{display:flex}.modalbox{background:white;border-radius:16px;padding:22px;width:min(520px,100%);box-shadow:0 20px 60px #0003}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{font-size:18px;margin:0}.close{border:0;background:#f2f4f7;border-radius:8px;padding:6px 10px;cursor:pointer}.hint{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.tools{grid-template-columns:1fr}.levels{gap:8px}.level{padding:13px}.level strong{font-size:14px}.level small{font-size:11px}.panel{padding:16px}.toolbar{align-items:flex-start;flex-direction:column}}
+@media(max-width:430px){.filters{grid-template-columns:1fr}.hero{padding-top:26px}.tag{display:none}}
+
+.login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(135deg,#172554,#3157c8)}.login-card{width:min(460px,100%);background:#fff;border-radius:20px;padding:28px;box-shadow:0 24px 70px #07133a55}.login-card h1{margin:0 0 8px;font-size:27px;color:#172554}.login-card p{color:#667085;margin:0 0 20px}.login-card .field{margin-top:12px}.logout{font-size:12px;padding:6px 10px;margin-left:8px}
+</style></head>
+<body>
+<section class="login-screen" id="loginScreen"><div class="login-card"><h1>CA Study Desk</h1><p>Sign in to your personal study space.</p><div class="field"><label for="loginProfile">YOUR PROFILE</label><select id="loginProfile"><option value="friend1">Friend 1</option><option value="friend2">Friend 2</option><option value="friend3">Friend 3</option></select></div><div class="field"><label for="loginPin">PERSONAL PIN</label><input id="loginPin" type="password" inputmode="numeric" maxlength="8" placeholder="Enter your PIN"></div><button class="btn primary" id="loginBtn" style="width:100%;margin-top:16px">Continue</button><p class="hint" id="loginHint" style="margin-top:14px">First time here? Choose your profile and create a 4–8 digit PIN. Use the same device and browser next time.</p></div></section>
+<header><div class="top"><div class="brand">CA <span>STUDY DESK</span></div><div class="tag">Your personal preparation space <button class="btn logout" id="logout">Log out</button></div></div>
+<div class="hero"><h1>Study smarter. Revise better. Move closer to your CA goal.</h1><p>CA Final resources, practice materials and personal revision notes in one place.</p></div></header>
+<main>
+<section class="levels" aria-label="Selected CA level">
+<div class="level active"><div class="ico">📕</div><strong>CA Final</strong><small>Advanced exam preparation</small></div>
+</section>
+<section class="panel">
+<h2>CA Final study materials</h2><p class="sub">Start with the six CA Final subjects. Filter official ICAI study material, RTPs, MTPs, suggested answers and practice resources.</p>
+<div class="filters">
+<div class="field"><label for="search">SEARCH TOPIC OR KEYWORD</label><input id="search" placeholder="e.g. depreciation, audit evidence..."></div>
+<div class="field"><label for="subject">SUBJECT</label><select id="subject"><option value="">All subjects</option></select></div>
+<div class="field"><label for="kind">RESOURCE TYPE</label><select id="kind"><option value="">All resources</option><option>RTP</option><option>MTP</option><option>Suggested Answer</option><option>Study Material</option><option>Practice</option></select></div>
+<div class="field"><label for="attempt">ATTEMPT</label><select id="attempt"><option value="">All attempts</option><option>May 2026</option><option>January 2026</option><option>September 2025</option><option>May 2025</option><option>January 2025</option></select></div>
+</div>
+<div class="toolbar"><div class="tabs"><button class="tab active" data-view="all">All resources</button><button class="tab" data-view="saved">Bookmarked</button></div><span id="count" class="hint"></span></div>
+<div class="cards" id="results"></div>
+</section>
+<section class="panel"><h2>Study tools</h2><p class="sub">Simple tools to support your daily preparation. Each profile has separate notes and bookmarks on this device.</p>
+<div class="tools">
+<div class="tool"><h3>🔖 Bookmarks</h3><p>Save useful resource cards and return to them from the Bookmarked tab.</p></div>
+<div class="tool"><h3>📝 Revision notes</h3><p>Write quick reminders, formulas or concepts for later revision.</p></div>
+<div class="tool"><h3>🎯 Study focus</h3><p>Choose one topic, practise it and record what needs another revision.</p></div>
+</div>
+<div style="margin-top:18px" class="field"><label for="notes">MY REVISION NOTES</label><textarea id="notes" placeholder="Write your topic-wise notes, formulas or revision reminders here..."></textarea><div class="note-actions"><button class="btn" id="clearNotes">Clear</button><button class="btn primary" id="saveNotes">Save notes</button></div><div class="hint" id="noteStatus">Notes are stored only in this browser on this device.</div></div>
+</section>
+<footer>CA Study Desk · Independent study organiser · Not affiliated with ICAI or CA Study Partner.<br>Resource links open official ICAI pages. Availability and applicability can change by examination attempt.</footer>
+</main>
+<div class="modal" id="modal"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">Resource details</h2><button class="close" id="closeModal">✕</button></div><p id="modalText"></p><p class="hint">This catalogue links to official ICAI pages. Some resources may require navigation within the ICAI portal, and certain portal services may require student access.</p></div></div>
+<script>
+const subjects={
+"CA Final":["Financial Reporting","Advanced Financial Management","Advanced Auditing, Assurance and Professional Ethics","Direct Tax Laws and International Taxation","Indirect Tax Laws","Integrated Business Solutions"]
+};
+const examples=[
+{subject:"Financial Reporting",kind:"Study Material",attempt:"Current scheme",topic:"CA Final – Financial Reporting study material",url:"https://www.icai.org/post/final-course"},
+{subject:"Advanced Financial Management",kind:"Study Material",attempt:"Current scheme",topic:"CA Final – Advanced Financial Management study material",url:"https://www.icai.org/post/final-course"},
+{subject:"Advanced Auditing, Assurance and Professional Ethics",kind:"Study Material",attempt:"Current scheme",topic:"CA Final – Advanced Auditing, Assurance and Professional Ethics study material",url:"https://www.icai.org/post/final-course"},
+{subject:"Direct Tax Laws and International Taxation",kind:"Study Material",attempt:"Current scheme",topic:"CA Final – Direct Tax Laws and International Taxation study material",url:"https://www.icai.org/post/final-course"},
+{subject:"Indirect Tax Laws",kind:"Study Material",attempt:"Current scheme",topic:"CA Final – Indirect Tax Laws study material",url:"https://www.icai.org/post/final-course"},
+{subject:"Integrated Business Solutions",kind:"Study Material",attempt:"Current scheme",topic:"CA Final – Integrated Business Solutions study material",url:"https://www.icai.org/post/final-course"},
+{subject:"Financial Reporting",kind:"RTP",attempt:"Latest available",topic:"CA Final Revision Test Papers (RTPs)",url:"https://www.icai.org/post/rtp-final"},
+{subject:"Financial Reporting",kind:"MTP",attempt:"Latest available",topic:"CA Final Mock Test Papers (MTPs)",url:"https://boslive.icai.org/"},
+{subject:"Financial Reporting",kind:"Suggested Answer",attempt:"Latest available",topic:"CA Final Suggested Answers",url:"https://www.icai.org/post/suggested-answer-final"},
+{subject:"Integrated Business Solutions",kind:"Practice",attempt:"Current scheme",topic:"ICAI BoS Knowledge Portal – CA Final practice resources",url:"https://boslive.icai.org/"},
+{subject:"Direct Tax Laws and International Taxation",kind:"Practice",attempt:"Current scheme",topic:"ICAI BoS Knowledge Portal – CA Final tax resources",url:"https://boslive.icai.org/"},
+{subject:"Indirect Tax Laws",kind:"Practice",attempt:"Current scheme",topic:"ICAI BoS Knowledge Portal – CA Final GST resources",url:"https://boslive.icai.org/"}
+];
+let level="CA Final",view="all",activeProfile=null,saved=[];
+const $=id=>document.getElementById(id);
+function profileKey(name){return "csd_"+activeProfile+"_"+name;}
+function loadProfile(){saved=JSON.parse(localStorage.getItem(profileKey("saved"))||"[]");$("notes").value=localStorage.getItem(profileKey("notes"))||"";}
+$("loginBtn").onclick=()=>{const profile=$("loginProfile").value,pin=$("loginPin").value.trim();if(!/^\d{4,8}$/.test(pin)){$("loginHint").textContent="Please enter a 4–8 digit PIN.";return;}const key="csd_pin_"+profile,stored=localStorage.getItem(key);if(stored&&stored!==pin){$("loginHint").textContent="Incorrect PIN. Please try again.";return;}if(!stored)localStorage.setItem(key,pin);activeProfile=profile;$("loginScreen").style.display="none";$("loginPin").value="";loadProfile();render();};
+$("logout").onclick=()=>{activeProfile=null;$("loginScreen").style.display="flex";$("loginHint").textContent="Enter your personal PIN to continue.";};
+function populateSubjects(){ $("subject").innerHTML='<option value="">All subjects</option>'+subjects[level].map(s=>`<option>${s}</option>`).join(""); }
+function render(){
+ const q=$("search").value.toLowerCase(),sub=$("subject").value,kind=$("kind").value,att=$("attempt").value;
+ let list=examples.filter(x=>subjects[level].includes(x.subject)).filter(x=>(!q||(x.topic+" "+x.subject).toLowerCase().includes(q))&&(!sub||x.subject===sub)&&(!kind||x.kind===kind)&&(!att||x.attempt===att));
+ if(view==="saved")list=list.filter(x=>saved.includes(level+"|"+x.topic));
+ $("count").textContent=list.length+" CA Final resource"+(list.length===1?"":"s");
+ $("results").innerHTML=list.length?list.map(x=>{let key=level+"|"+x.topic;return `<article class="doc"><div class="docicon">PDF</div><div class="docbody"><h3>${x.topic}</h3><div class="meta">${x.subject} · ${x.kind} · ${x.attempt}</div><div class="actions"><a class="btn tiny primary" href="${x.url}" target="_blank" rel="noopener">Open official resource ↗</a><button class="btn tiny" onclick="bookmark('${key.replace(/'/g,"\\'")}')">${saved.includes(key)?"★ Bookmarked":"☆ Bookmark"}</button></div></div></article>`}).join(""):'<div class="empty">No matching example resources. Try changing your filters.</div>';
+}
+function bookmark(key){saved=saved.includes(key)?saved.filter(x=>x!==key):[...saved,key];localStorage.setItem(profileKey("saved"),JSON.stringify(saved));render();}
+function details(topic,kind){$("modalTitle").textContent=topic;$("modalText").textContent=kind+" · Open the official ICAI resource page to find the current paper, answer or study material."; $("modal").classList.add("show");}
+document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".level").forEach(x=>x.classList.remove("active"));b.classList.add("active");level=b.dataset.level;populateSubjects();render();}));
+["search","subject","kind","attempt"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");view=b.dataset.view;render();}));
+$("closeModal").onclick=()=>$("modal").classList.remove("show");$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("show")});
+$("saveNotes").onclick=()=>{localStorage.setItem(profileKey("notes"),$("notes").value);$("noteStatus").textContent="Saved on this device.";};
+$("clearNotes").onclick=()=>{if(confirm("Clear your saved revision notes?")){$("notes").value="";localStorage.removeItem(profileKey("notes"));$("noteStatus").textContent="Notes cleared.";}}
+populateSubjects();render();
+</script></body></html>
